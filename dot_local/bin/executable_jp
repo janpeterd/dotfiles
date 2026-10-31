@@ -21,6 +21,8 @@ from pathlib import Path
 from typing import Iterator, NoReturn, Sequence
 
 ENV_EXAMPLE_SUFFIXES = (".example", ".sample", ".template")
+# Encrypted twins (`<file>.sops`) are committed; they are never live environment files.
+SEALED_SUFFIX = ".sops"
 WALK_PRUNE = {
     ".git",
     ".worktrees",
@@ -93,7 +95,9 @@ def env_root() -> Path:
 
 def is_live_env_name(name: str) -> bool:
     return name in {".env", ".envrc"} or (
-        name.startswith(".env.") and not name.endswith(ENV_EXAMPLE_SUFFIXES)
+        name.startswith(".env.")
+        and not name.endswith(ENV_EXAMPLE_SUFFIXES)
+        and not name.endswith(SEALED_SUFFIX)
     )
 
 
@@ -221,7 +225,11 @@ class EnvironmentStore:
             return 0
         ensure_private_directory(self.context.central_env_dir)
         copied = 0
-        for source in sorted(path for path in source_root.rglob("*") if path.is_file()):
+        for source in sorted(
+            path
+            for path in source_root.rglob("*")
+            if path.is_file() and not path.name.endswith(SEALED_SUFFIX)
+        ):
             relative = source.relative_to(source_root)
             checkout_parent = self.context.checkout / relative.parent
             if relative.parent != Path(".") and not checkout_parent.is_dir():
@@ -284,9 +292,14 @@ def worktree_add(name: str, branch: str | None, start: str) -> None:
 
         new_context = RepoContext.discover(destination)
         EnvironmentStore(new_context).seed_from_root()
-        bootstrap = context.common_root / "scripts" / "bootstrap-worktree.sh"
-        if bootstrap.is_file():
-            run((bootstrap, destination), cwd=context.common_root)
+        # The jp monorepo keeps it in tools/dev; older repositories in scripts.
+        for bootstrap in (
+            destination / "tools" / "dev" / "bootstrap-worktree.sh",
+            destination / "scripts" / "bootstrap-worktree.sh",
+        ):
+            if bootstrap.is_file():
+                run((bootstrap, destination), cwd=destination)
+                break
         EnvironmentStore(new_context).centralize()
         ensure_private_directory(new_context.external_state_dir)
     except BaseException:
