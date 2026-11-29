@@ -42,6 +42,9 @@ fi
 export _JAVA_AWT_WM_NONREPARENTING=1
 export NPM_CONFIG_USERCONFIG="$XDG_CONFIG_HOME/npm/npmrc"
 export ANDROID_SDK_HOME="$XDG_CONFIG_HOME/android"
+# The SDK every repo tool defaults to (it has the NDK) and the AVDs the emulator scripts start.
+export ANDROID_HOME="$HOME/Android/Sdk"
+export ANDROID_AVD_HOME="$HOME/.android/avd"
 
 # --- Application config locations that are not XDG-aware --------------------
 export XINITRC="$XDG_CONFIG_HOME/x11/xinitrc"
@@ -78,10 +81,18 @@ path=(
   "$HOME/.opencode/bin"
   "$HOME/.local/share/JetBrains/Toolbox/scripts"
   "$PNPM_HOME/bin"
+  # betterleaks, lint tools and cargo installs (tools/dev/lint-tools.sh).
+  "$CARGO_HOME/bin"
+  "$ANDROID_HOME/platform-tools"
+  "$ANDROID_HOME/emulator"
   "${_java_bins[@]}"
   $path
 )
 unset _java_bins
+
+# Agents write bash. In a non-interactive zsh an unmatched glob passes through as in bash
+# (zsh would abort: `no matches found`), and a word starting with `=` stays a word.
+[[ -o interactive ]] || setopt no_nomatch no_equals
 
 # Optional tool directories, added only if they exist on this machine.
 for _dir in \
