@@ -45,12 +45,6 @@
     "codex-acp": {
       "type": "registry"
     },
-    "pi-acp": {
-      "default_config_options": {
-        "thought_level": "medium"
-      },
-      "type": "registry",
-    },
   },
   "outline_panel": {
     "dock": "right",

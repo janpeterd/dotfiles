@@ -3,7 +3,7 @@ set -eu
 
 # Re-run whenever the managed Herdr plugin or integration set changes.
 # plugins: smarzban/herdr-file-viewer
-# integrations: pi
+# integrations: Claude Code and OpenCode
 
 if ! command -v herdr >/dev/null 2>&1; then
   echo "Skipping Herdr plugins: herdr is not installed" >&2
@@ -18,11 +18,13 @@ else
   herdr plugin install smarzban/herdr-file-viewer --yes
 fi
 
-# Herdr owns ~/.pi/agent/extensions/herdr-agent-state.ts and rewrites it on
-# update, so it is installed here instead of tracked in chezmoi.
-if herdr integration status 2>/dev/null | grep -q '^pi: current'; then
-  echo "Herdr pi integration is current"
-else
-  echo "Installing Herdr pi integration"
-  herdr integration install pi
-fi
+for integration in claude opencode; do
+  if ! command -v "$integration" >/dev/null 2>&1; then
+    echo "Skipping Herdr $integration integration: CLI is not installed" >&2
+  elif herdr integration status 2>/dev/null | grep -q "^$integration: current"; then
+    echo "Herdr $integration integration is current"
+  else
+    echo "Installing Herdr $integration integration"
+    herdr integration install "$integration"
+  fi
+done
