@@ -3,7 +3,7 @@ from datetime import datetime
 from pathlib import Path
 import unittest
 
-MODULE = Path(__file__).resolve().parents[1] / 'dot_config/DankMaterialShell/plugins/TimeLeft/countdown.py'
+MODULE = Path(__file__).resolve().parents[1] / 'dot_config/dms/plugins/TimeLeft/countdown.py'
 spec = importlib.util.spec_from_file_location('countdown', MODULE)
 countdown = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(countdown)
