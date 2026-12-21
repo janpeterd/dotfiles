@@ -21,7 +21,6 @@
     // "custom/niri-actions"
   ],
   "modules-right": [
-    // "custom/emacs-clock",
     "pulseaudio",
     "battery",
     "backlight",
@@ -294,21 +293,6 @@
       "󰂂",
       "󰁹"
     ]
-  },
-  "custom/emacs-clock": {
-    "format": "{icon}{0}",
-    "interval": 20,
-    "return-type": "json",
-    "on-click": "hyprctl dispatch togglespecialworkspace",
-    "on-click-right": "hyprctl dispatch togglefloating",
-    "on-click-middle": "hyprctl dispatch fullscreenstate 0 3",
-    "on-click-forward": "/home/jp/.config/waybar/scripts/hyprmover",
-    "on-click-backward": "hyprctl dispatch layoutmsg orientationnext",
-    "format-icons": {
-      "clocking": "󱃑 ",
-      "nothing": "󰅶 "
-    },
-    "exec": "/home/jp/.config/waybar/scripts/emacs-clock.sh"
   },
   "group/power": {
     "orientation": "inherit",
