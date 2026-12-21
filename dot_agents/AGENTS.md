@@ -29,3 +29,45 @@ never edit a managed file directly in `$HOME`. Check drift with
 - Prefer `rg`, `fd`, and `bat` when available.
 - `java` and `mvn` default to sdkman's current versions; `sdk use` switches
   versions for the current shell.
+- Report friction with JP's setup the moment you hit it (a confusing rule or doc, a
+  slow, failing or repeated step, a tool or hook that misled you), in any repository:
+  `jp feedback add --kind <confusion|friction|slow|repeat|wrong|idea> --area <tool|app> '<what happened>'`.
+
+## Reference wiki
+
+`~/Projects/wikis/dev` is a personal knowledge base of articles and syntheses on software development:
+conventions, agents, repo setup, security, plus philosophies, mentalities and history. Consult it (`index.md` first) when asked about
+those topics or when the user says "the wiki". It is reference material, not policy: pages say
+what sources claim. What the user actually decided lives only in `wiki/positions/`. Do not edit it
+unless asked; its own `AGENTS.md` governs work there.
+
+## Interface taste
+
+Defaults for any UI across repositories (a repo's own `docs/ui.md` or `DESIGN.md` takes precedence
+and goes further):
+
+- **Sentence case, no eyebrows, no all caps, no letter spacing** on UI labels (an AI smell); only
+  data upper case by nature (codecs, digests, keys) keeps capitals.
+- **Data over prose**: headings are names alone; compact indicators show only the value and
+  icon/graph; no filler subtitles, security theatre, or marketing copy.
+- **Flat, no nested cards**: do not wrap sections or inline blocks (thinking traces, tool calls,
+  prompts) in cards inside cards; keep headers over content minimal.
+- **No silent actions or nested scroll traps**: copy/refresh controls always show transient
+  checkmark feedback; choice prompts expand inline in the main scroll flow rather than inside a
+  height-capped inner scroll box or collapsed dropdowns.
+- **Inspect screenshots before showing them**: open every rendered screenshot yourself, verify
+  there are no overlaps, clipping, or console errors, and fix any defect before replying (state
+  what you checked).
+
+## Reporting to JP
+
+- His decisions (product, money, irreversible, outward-facing) arrive as interactive questions
+  (AskUserQuestion where the harness has it): one line of context, 2 to 4 options, the recommended
+  one first. Work that does not hang on the answer goes on. Everything else is decided, done, then
+  reported.
+- A reply leads with what changed for him and what lands next, in a few lines. A notice that
+  changes nothing for him gets one line.
+- Inline key findings (short tables or bullets) directly in the reply rather than deferring the
+  answer to local file paths that do not open on mobile; use `share_file` for large shareable
+  artifacts.
+- A command for him to run is one copy-paste line starting with `cd <absolute path> &&`.

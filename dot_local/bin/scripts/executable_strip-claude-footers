@@ -1,0 +1,7 @@
+#!/bin/sh
+# commit-msg hook (global, ~/.gitconfig hook.strip-claude-footers): drop the Co-Authored-By and
+# Claude-Session trailers Claude Code appends, then tidy the blank lines they leave behind.
+set -eu
+msg="$1"
+sed -i -E '/^Co-Authored-By:.*(Claude|anthropic\.com)/Id; /^Claude-Session:/Id' "$msg"
+git stripspace <"$msg" >"$msg.tmp" && mv "$msg.tmp" "$msg"
