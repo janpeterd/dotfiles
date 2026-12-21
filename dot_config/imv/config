@@ -1,5 +1,5 @@
 [options]
-overlay_font=Iosevka Comfy:10
+overlay_font=JetBrains Mono:10
 overlay=true
 background=#282828
 

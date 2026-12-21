@@ -1,0 +1,6 @@
+{{- if eq .chezmoi.hostname "tower" -}}
+# Build outputs of the jp monorepo (cargo targets, Gradle and CI build dirs) go to the Samsung
+# disk, not the root disk. Session-wide so every process, not only zsh, sees it:
+# tools/dev/checkout-config.sh reads it when a worktree is made.
+JP_BUILD_ROOT=/mnt/samsung-data/jp-build
+{{- end }}

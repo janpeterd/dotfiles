@@ -2,6 +2,7 @@
 {{- $email := promptStringOnce . "user.email" "Git email for this machine" "janpeter.dhalle@gmail.com" -}}
 {{- $branch := promptStringOnce . "git.defaultBranch" "Default branch for new repositories" "main" -}}
 {{- $profile := promptChoiceOnce . "nvim.profile" "Neovim profile" (list "minimal" "dev" "native") "dev" -}}
+{{- $machineProfile := promptChoiceOnce . "machine.profile" "Machine profile" (list "server" "desktop") "desktop" -}}
 
 [data.user]
 email = {{ $email | quote }}
@@ -11,3 +12,6 @@ defaultBranch = {{ $branch | quote }}
 
 [data.nvim]
 profile = {{ $profile | quote }}
+
+[data.machine]
+profile = {{ $machineProfile | quote }}

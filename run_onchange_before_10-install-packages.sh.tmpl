@@ -8,14 +8,21 @@ exit 0
 {{- end }}
 
 # `pacman -T` prints only the packages that are not installed.
-missing=$(pacman -T {{ .packages.pacman | join " " }} || true)
+{{- $profile := dig "machine" "profile" "desktop" . }}
+{{- if and (ne $profile "server") (ne $profile "desktop") }}
+echo "Unknown machine profile: {{ $profile }}" >&2
+exit 1
+{{- end }}
+
+missing=$(pacman -T {{ .packages.base.pacman | join " " }}{{ if eq $profile "desktop" }} {{ .packages.desktop.pacman | join " " }}{{ end }} || true)
 if [ -n "$missing" ]; then
   echo "Installing packages: $missing"
   # shellcheck disable=SC2086
   sudo pacman -S --needed $missing
 fi
 
-missing_aur=$(pacman -T {{ .packages.aur | join " " }} || true)
+{{- if eq $profile "desktop" }}
+missing_aur=$(pacman -T {{ .packages.desktop.aur | join " " }} || true)
 if [ -n "$missing_aur" ]; then
   helper=$(command -v paru || command -v yay || true)
   if [ -n "$helper" ]; then
@@ -26,7 +33,4 @@ if [ -n "$missing_aur" ]; then
     echo "Install an AUR helper (paru) and then: $missing_aur" >&2
   fi
 fi
-
-if ! command -v herdr >/dev/null 2>&1; then
-  echo "herdr is not installed; see https://herdr.dev for its installer" >&2
-fi
+{{- end }}

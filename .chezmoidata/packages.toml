@@ -1,22 +1,33 @@
-# Arch packages these dotfiles expect. run_onchange_before_10-install-packages
-# installs whichever are missing; it never removes anything.
+# Arch packages grouped by machine profile. The package script installs missing
+# packages only; it never removes anything from an existing machine.
 [packages]
+
+[packages.base]
 pacman = [
-  # shell and core tools
+  # shell, editing and bootstrap tools for every machine
   "zsh", "git", "chezmoi", "git-delta", "fzf", "zoxide", "direnv", "ripgrep",
-  "fd", "bat", "jq", "atuin", "lazygit", "lazydocker", "btop", "fastfetch",
-  "tmux", "nodejs", "npm",
+  "fd", "bat", "jq", "btop", "tmux", "neovim", "curl", "less",
+]
+
+[packages.desktop]
+pacman = [
+  # interactive development
+  "atuin", "lazygit", "lazydocker", "fastfetch", "nodejs", "npm",
   # desktop: niri + DankMaterialShell
   "niri", "dms-shell", "xwayland-satellite", "xdg-desktop-portal-gnome",
   "wl-clipboard",
-  # terminals and editors
-  "kitty", "ghostty", "neovim", "emacs-wayland",
+  # terminals
+  "kitty", "ghostty",
   # yazi and its previewers
   "yazi", "7zip", "unzip", "poppler", "resvg", "imagemagick", "chafa",
   # media and documents
   "mpv", "imv", "yt-dlp", "zathura", "zathura-pdf-poppler",
+  # fonts referenced by the managed desktop configuration
+  "adwaita-fonts", "ttf-jetbrains-mono", "ttf-roboto",
+  "ttf-nerd-fonts-symbols-mono", "noto-fonts", "noto-fonts-cjk", "noto-fonts-emoji",
 ]
+
 aur = [
-  "ttf-ioskeley-mono-unhinted",
+  # Desktop browser.
   "helium-browser-bin",
 ]

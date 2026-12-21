@@ -73,6 +73,8 @@ export VAULT_ADDR=https://vault.int.vito.be
 # loaded lazily from .zshrc.
 typeset -U path
 path=(
+  # mbx's Cargo shim: plain `cargo` runs through the compilation cache shared by every checkout.
+  "$XDG_DATA_HOME/mbx/bin"
   "$HOME/.local/bin"
   "$HOME/.bun/bin"
   "$HOME/.nub/bin"
@@ -97,7 +99,6 @@ unset _java_bins
 # Optional tool directories, added only if they exist on this machine.
 for _dir in \
   "$HOME/Code/scripts/bin" \
-  "$HOME/.config/emacs/bin" \
   "$HOME/.yarn/bin" \
   "$HOME/Code/Projects/Android_bookmarks/flutter/bin"; do
   [[ -d "$_dir" ]] && path+=("$_dir")

@@ -1,0 +1,2 @@
+prefix=${HOME}/.npm-global
+allow-scripts=@parcel/watcher,better-sqlite3,node-pty,@google/genai,protobufjs
