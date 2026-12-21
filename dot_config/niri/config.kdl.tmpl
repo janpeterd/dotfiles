@@ -99,12 +99,11 @@ environment {
 
 
 spawn-at-startup "bash" "-c" "wl-paste --watch cliphist store &"
-spawn-at-startup "dms" "run"
+// DMS is started via systemd user unit (`dms.service` wanted by `niri.service`).
 // Keep systemd and D-Bus activation in sync with the compositor session so
 // portals, notification daemons, and other services see the same variables.
 spawn-at-startup "dbus-update-activation-environment" "--systemd" "WAYLAND_DISPLAY" "DISPLAY" "XDG_CURRENT_DESKTOP" "XDG_SESSION_TYPE"
 // spawn-at-startup "swaybg" "-i" "/home/jp/Pictures/wallpaper.png"
-// spawn-at-startup "emacs" "--fg-daemon"
 spawn-at-startup "kanshi"
 spawn-at-startup "copyq" "--start-server"
 spawn-at-startup "sh" "-c" "sleep 1 && lxpolkit"
@@ -141,6 +140,14 @@ window-rule {
   default-floating-position x=0 y=0 relative-to="top"
   default-column-width { proportion 0.8; }
   default-window-height { proportion 0.5; }
+}
+
+window-rule {
+  // chatJPT floating Spotlight bar (`chatjpt --float`); lets GPUI control its own size.
+  match app-id="^chatjpt-float$"
+  open-floating true
+  open-focused true
+  default-floating-position x=0 y=140 relative-to="top"
 }
 
 window-rule {
@@ -289,13 +296,15 @@ binds {
 
   Mod+Return { spawn "kitty"; }
   Mod+Alt+Return hotkey-overlay-title="Quake Terminal" { spawn "~/.local/bin/niri-quake"; }
+  Mod+A hotkey-overlay-title="chatJPT: toggle floating bar" { spawn "chatjpt" "--float"; }
   Mod+E { spawn "kitty" "-e" "yazi"; }
   Mod+Shift+E { spawn "nautilus"; }
   Mod+N { spawn "kitty" "-e" "nvim"; }
   // Mod+D hotkey-overlay-title="Application Launcher" { spawn "fuzzel"; }
   Mod+D hotkey-overlay-title="Application Launcher" { spawn-sh "dms ipc launcher toggle"; }
   Mod+Shift+D { spawn "keepassxc"; }
-  // Mod+Alt+L hotkey-overlay-title="Lock Screen" { spawn "swaylock"; }
+  Mod+Alt+L hotkey-overlay-title="Lock Screen" { spawn "dms" "ipc" "call" "lock" "lock"; }
+  Mod+Shift+Alt+L allow-when-locked=true hotkey-overlay-title="Emergency Unlock (swaylock)" { spawn "swaylock"; }
 
   // Mod+W { spawn "chromium" "--ozone-platform=wayland" "--enable-blink-features=MiddleClickAutoscroll"; }
   // Mod+W { spawn "zen-browser" ; }
@@ -346,7 +355,6 @@ binds {
   Mod+equal allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.05+"; }
   Mod+minus allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.05-"; }
 
-  Mod+A { spawn "emacsclient" "-c" "-a" "emacs" "--eval" "(progn (org-agenda-list) (delete-other-windows) (setq system-time-locale \"C\"))"; }
   Mod+Q { close-window; }
 
   Mod+Left  { focus-column-left; }
@@ -470,7 +478,8 @@ binds {
   }
 
   Mod+V { expand-column-to-available-width; }
-  Mod+Ctrl+V hotkey-overlay-title="Handy: toggle transcription" { spawn "handy" "--toggle-transcription"; }
+  Mod+Ctrl+V hotkey-overlay-title="Hex: toggle transcription" { spawn "hex" "dictation" "toggle"; }
+  Mod+Ctrl+M hotkey-overlay-title="Hex: toggle transcription" { spawn "hex" "meetings" "record"; }
 
 
   Mod+C { center-column; }
@@ -515,5 +524,5 @@ include optional=true "dms/layout.kdl"
 include optional=true "dms/windowrules.kdl"
 include optional=true "dms/binds.kdl"
 include optional=true "dms/input.kdl"
-
+include optional=true "dms/cursor.kdl"
 // vim: ft=kdl
