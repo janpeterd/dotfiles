@@ -7,7 +7,7 @@ autocmd("TextYankPost", {
   group = augroup("highlightyank", { clear = true }),
   pattern = "*",
   callback = function()
-    vim.highlight.on_yank {
+    vim.hl.hl_op {
       -- set color
       higroup = "IncSearch",
       timeout = 300,
@@ -24,11 +24,6 @@ vim.cmd [[
 -- compile mermaid diagrams
 vim.cmd [[
   autocmd BufWritePost *.mmd,*.mmdc !mmdc -i % -o %:r.png &
-]]
-
--- DADBOT-UI dont fold
-vim.cmd [[
-  autocmd FileType dbout setlocal nofoldenable
 ]]
 
 -- Skeletons (new file templates)

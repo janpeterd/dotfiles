@@ -26,26 +26,14 @@ if not vim.uv.fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath)
 
-if vim.g.vscode then
-  require("lazy").setup {
-    concurrency = 8,
-    spec = {
-      { import = "vscode-nvim/plugins" },
-    },
-    change_detection = {
-      notify = false,
-    },
-  }
-else
-  require("lazy").setup {
-    concurrency = 8,
-    spec = {
-      { import = "jp/plugins" },
-    },
-    change_detection = {
-      notify = false,
-    },
-  }
-end
+require("lazy").setup {
+  concurrency = 8,
+  spec = {
+    { import = "jp/plugins" },
+  },
+  change_detection = {
+    notify = false,
+  },
+}
 
 -- vim:ft=lua

@@ -38,7 +38,6 @@ return {
       local servers = {
         ty = {},
         qmlls = {},
-        svelte = {},
         -- TypeScript 7 native LSP. It replaced typescript-tools.nvim, whose
         -- tsserver took seconds to answer documentSymbol in larger projects.
         tsc = {
@@ -59,7 +58,6 @@ return {
             },
           },
         },
-        emmet_language_server = {},
         cssls = {},
         marksman = {},
         lua_ls = {
@@ -74,7 +72,6 @@ return {
             "aspnetcorerazor",
             "astro",
             "astro-markdown",
-            "blade",
             "django-html",
             "htmldjango",
             "edge",
@@ -113,7 +110,6 @@ return {
             "typescript",
             "typescriptreact",
             "vue",
-            "svelte",
             "php",
           },
           -- Do not use nvim-lspconfig's `.git` fallback for Tailwind roots:
@@ -283,7 +279,6 @@ return {
         html = { "prettierd", "prettier", stop_after_first = true },
         css = { "prettierd", "prettier", stop_after_first = true },
         scss = { "prettierd", "prettier", stop_after_first = true },
-        svelte = { "prettierd", "prettier", stop_after_first = true },
         c = { "clang-format" },
         cpp = { "clang-format" },
         c_sharp = { "clang-format" },

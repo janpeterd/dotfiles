@@ -41,16 +41,8 @@ opt.colorcolumn = "" -- Disable the vertical line
 opt.completeopt = { "menu", "menuone", "noselect" }
 
 opt.cmdheight = 1     -- height of the commandline
-opt.formatoptions = opt.formatoptions
-    - "a"             -- Auto formatting is BAD.
-    - "t"             -- Don't auto format my code. I got linters for that.
-    + "c"             -- In general, I like it when comments respect textwidth
-    + "q"             -- Allow formatting comments w/ gq
-    - "o"             -- O and o, don't continue comments
-    - "r"             -- Also don't continue when pressing enter.
-    + "n"             -- Indent past the formatlistpat, not underneath it.
-    + "j"             -- Auto-remove comments if possible.
-    - "2"             -- I'm not in gradeschool anymore
+opt.formatoptions:remove { "a", "t", "o", "r", "2" } -- No auto-formatting or auto-continuing comments
+opt.formatoptions:append { "c", "q", "n", "j" }      -- Respect textwidth/gq for comments, lists, and comment-leader join
 opt.ignorecase = true -- Ignore cases in query
 opt.smartcase = true  -- unless query contains capital letters
 opt.clipboard = "unnamedplus"

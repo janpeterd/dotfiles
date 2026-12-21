@@ -13,9 +13,9 @@ return {
           ["<M-h>"] = "actions.select_split",
           ["g:"] = "actions.open_cmdline",
           ["y."] = "actions.copy_entry_path",
-          view_options = {
-            show_hidden = true,
-          },
+        },
+        view_options = {
+          show_hidden = true,
         },
       }
 
