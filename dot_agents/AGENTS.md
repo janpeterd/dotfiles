@@ -58,13 +58,17 @@ and goes further):
 - **Inspect screenshots before showing them**: open every rendered screenshot yourself, verify
   there are no overlaps, clipping, or console errors, and fix any defect before replying (state
   what you checked).
+- **Dynamic information hierarchy**: separate foreground, background, and off-stage content by
+  current context (reject equal-weight tabular dumps); protect destructive actions with inline
+  arm-to-confirm or an explicit confirmation dialog.
 
 ## Reporting to JP
 
-- His decisions (product, money, irreversible, outward-facing) arrive as interactive questions
-  (AskUserQuestion where the harness has it): one line of context, 2 to 4 options, the recommended
-  one first. Work that does not hang on the answer goes on. Everything else is decided, done, then
-  reported.
+- His decisions (product, money, irreversible, outward-facing) follow the `decisions` skill:
+  strictly one decision per message in plain Markdown, pick at the top, connected prose with
+  concrete visuals/tables, naming the hinge and reversibility, with no multiple-choice question
+  widgets or robotic trigger boilerplate. Work that does not hang on the answer goes on.
+  Everything else is decided, done, then reported.
 - A reply leads with what changed for him and what lands next, in a few lines. A notice that
   changes nothing for him gets one line.
 - Inline key findings (short tables or bullets) directly in the reply rather than deferring the
